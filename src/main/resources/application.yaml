@@ -1,0 +1,60 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: quiz-service
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://127.0.0.1:8081
+          jwk-set-uri: http://127.0.0.1:8081/oauth2/jwks
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
+  endpoint:
+    health:
+      show-details: always
+
+# Quiz Adaptor Configuration
+quiz-adaptor:
+  base-url: http://localhost:8085
+  endpoints:
+    quizzes: /api/data/quizzes
+    questions: /api/data/questions
+    answer-options: /api/data/answer-options
+    attempts: /api/data/attempts
+    responses: /api/data/responses
+  timeout:
+    connect: 5000
+    read: 10000
+
+logging:
+  level:
+    root: INFO
+    com.example: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web.reactive.function.client: DEBUG
+
+# Custom application properties
+quiz:
+  fact-generation:
+    enabled: true
+    templates:
+      default: "Based on your responses, you are {trait}!"
+
+  pagination:
+    default-page-size: 20
+    max-page-size: 100
+
+  validation:
+    min-questions-to-publish: 1
+    max-questions-per-quiz: 100
+
+
