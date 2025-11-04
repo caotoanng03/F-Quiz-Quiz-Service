@@ -162,8 +162,10 @@ public class QuizService {
     }
 
     private QuizDTO mapToDTO(Quiz quiz) {
-        long questionCount = adaptorClient.getQuestionPort().countByQuizUuid(quiz.getUuid());
-        long totalAttempts = adaptorClient.getQuizAttemptPort().countByQuizUuid(quiz.getUuid());
+//        long questionCount = adaptorClient.getQuestionPort().countByQuizUuid(quiz.getUuid());
+//        long totalAttempts = adaptorClient.getQuizAttemptPort().countByQuizUuid(quiz.getUuid());
+        long questionCount = 1;
+        long totalAttempts = 1;
 
         return QuizDTO.builder()
                 .uuid(quiz.getUuid())
