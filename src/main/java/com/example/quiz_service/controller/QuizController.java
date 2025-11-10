@@ -86,7 +86,7 @@ public class QuizController {
             @AuthenticationPrincipal Jwt jwt) {
 //        UUID userId = UUID.fromString(jwt.getSubject());
         UUID userId = UUID.randomUUID();
-//        log.info("POST /api/quizzes - Creating quiz by user: {}", userId);
+        log.info("POST /api/quizzes - Creating quiz by user: {}", userId);
         QuizDTO quiz = quizService.createQuiz(request, userId);
         return ResponseEntity.status(HttpStatus.CREATED).body(quiz);
     }
